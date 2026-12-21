@@ -137,6 +137,27 @@ main,header,footer,.wrap{position:relative;z-index:1}
 .map{color:var(--cyan);font-size:12px;text-decoration:underline;margin-left:4px;white-space:nowrap}
 .two.one{grid-template-columns:1fr}
 .payin{margin:4px 0 12px;background:#150f35}
+
+/* ---- package tiles + expanding detail ---- */
+.hint{text-align:center;color:var(--muted);font-size:13px;margin:-2px 0 8px}
+.pk{gap:8px!important}
+.tile{--c:#ffc94d;background:linear-gradient(170deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1.5px solid var(--c);color:var(--text);border-radius:14px;padding:12px 8px;font-size:15px;font-weight:700;cursor:pointer;text-align:center;line-height:1.25;font-family:inherit;transition:transform .15s,background .2s}
+.tile .st{display:block;color:var(--c);font-size:15px;letter-spacing:1px;margin-bottom:2px}
+.tile:active{transform:scale(.97)}
+.tile.sel{background:var(--c);color:#1a1000;box-shadow:0 0 0 3px rgba(255,255,255,.12)}.tile.sel .st{color:#1a1000}
+.t-mini{--c:#ff9f1c}.t-assoc{--c:#7fb0ff}.t-co{--c:#ffc94d}.t-title{--c:#d48bff}
+#pdetails{margin-top:12px}
+#pdetails .p{display:none;padding:16px;border-radius:20px}
+#pdetails .p.show{display:flex;animation:pin .35s ease}
+@keyframes pin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#pdetails .p .st{font-size:18px;letter-spacing:2px}
+#pdetails .p h3{font-size:19px}#pdetails .p .pr{font-size:28px;margin-bottom:8px}
+#pdetails .p ul{font-size:13.5px}#pdetails .p li{padding:3px 0 3px 22px}#pdetails .p li small{font-size:12px}
+#pdetails .p .ob{font-size:13px;padding:6px 9px;gap:8px;flex-direction:row}#pdetails .p .ob small{font-size:12px}
+#pdetails .p .nb{font-size:12px!important}
+#pdetails .p .tag2{font-size:11.5px;padding:4px 9px}#pdetails .p .tags{gap:6px;margin-top:10px}
+#pdetails .p .pickbtn{padding:10px;font-size:14px;margin-top:12px}
+#pdetails .p .ribbon{font-size:11px;padding:3px 10px;right:14px}
 </style>
 </head>
 <body>
@@ -151,7 +172,7 @@ main,header,footer,.wrap{position:relative;z-index:1}
   <div class="stats">
     <div class="stat"><b>2,500</b><small>Total flats</small></div>
     <div class="stat"><b>1,300+</b><small>Flats handed over</small></div>
-    <div class="stat"><b>800</b><small>Footfall expected</small></div>
+    <div class="stat"><b>1,200+</b><small>Footfall expected</small></div>
   </div>
   <div class="why">
     <div><b>🎯 Captive audience</b><span>Reach hundreds of families in one evening</span></div>
@@ -163,7 +184,14 @@ main,header,footer,.wrap{position:relative;z-index:1}
 
 <main class="wrap">
   <h2>Sponsorship <em>Packages</em></h2>
+  <p class="hint" id="pkhint">👇 Tap a package to see its benefits and amount</p>
   <div class="pk">
+    <button type="button" class="tile t-mini" data-pick="Mini Sponsor – ₹3,000"><span class="st">★</span>Mini Sponsor</button>
+    <button type="button" class="tile t-assoc" data-pick="Associate Sponsor – ₹5,000"><span class="st">★★</span>Associate Sponsor</button>
+    <button type="button" class="tile t-co" data-pick="Co-Sponsor – ₹25,000"><span class="st">★★★</span>Co-Sponsor</button>
+    <button type="button" class="tile t-title" data-pick="Title Sponsor – ₹1,00,000"><span class="st">👑</span>Title Sponsor</button>
+  </div>
+  <div id="pdetails">
     <div class="p mini">
       <div class="st">★</div><h3>Mini Sponsor</h3><div class="pr">₹3,000</div>
       <ul>
@@ -258,21 +286,6 @@ main,header,footer,.wrap{position:relative;z-index:1}
     </div>
   </div>
 
-  <h2>Terms &amp; <em>Conditions</em></h2>
-  <div class="two one">
-    <div class="box"><h3>📋 Important details</h3>
-      <ul class="terms">
-        <li><b>Last date</b> to register &amp; submit logo: <b>30 Dec 2026</b></li>
-        <li><b>Logo / creative:</b> size &amp; format will be communicated by the team once you register – there are 2 options to choose from.</li>
-        <li><b>Co-Sponsor:</b> first come, first served.</li>
-        <li><b>Exclusivity:</b> one company per category in Co-Sponsor &amp; Title Sponsor.</li>
-        <li><b>Stalls (Co-Sponsor &amp; Title):</b> stall option on or before 31st December; bring your own stall. Power &amp; housekeeping facilities will be provided. Stall size will be communicated by the team post registration.</li>
-        <li><b>GST:</b> optional (preferably not required).</li>
-        <li class="red"><b>No refund</b> once registered.</li>
-      </ul>
-    </div>
-  </div>
-
   <h2 id="reg">Become a <em>Sponsor</em></h2>
   <form id="form" class="card" novalidate>
     <div class="row">
@@ -321,19 +334,30 @@ main,header,footer,.wrap{position:relative;z-index:1}
         </div>
       </div>
     </div>
-    <div class="f" id="f-ptype"><label>Transaction completed <span class="rq">*</span></label>
+    <div class="f" id="f-ptype" style="display:none"><label>Transaction completed <span class="rq">*</span></label>
       <div class="opts" id="popts">
-        <label class="opt"><input type="radio" name="ptype" value="Advance payment"><span><b>Advance payment</b><small>Part of the amount paid</small></span></label>
         <label class="opt"><input type="radio" name="ptype" value="Full payment"><span><b>Full payment</b><small>Complete package amount paid</small></span></label>
+        <label class="opt"><input type="radio" name="ptype" value="Advance payment"><span><b>Advance payment</b><small>Part of the amount paid</small></span></label>
       </div>
-      <div class="err">Select advance or full payment.</div></div>
-    <div class="f" id="f-adv" style="display:none"><label>Advance amount paid (₹) <span class="rq">*</span></label><input type="text" id="advAmt" inputmode="numeric" maxlength="7" placeholder="e.g. 2000"><div class="err">Enter the advance amount paid.</div></div>
+      <div class="err">Select full or advance payment.</div></div>
+    <div class="f" id="f-adv" style="display:none"><label>Advance amount paid (₹) <span class="rq">*</span></label><input type="text" id="advAmt" inputmode="numeric" maxlength="7" placeholder="e.g. 10000"><div class="err" id="e-adv">Enter the advance amount paid (less than the package amount).</div></div>
     <div class="f" id="f-shot"><label>Upload transaction completed screenshot <span class="rq">*</span></label>
       <label for="shot" class="sb" style="display:inline-block;padding:9px 14px;cursor:pointer">📤 Upload screenshot</label>
       <input type="file" id="shot" accept="image/*" style="display:none">
       <span class="fine" id="shotName" style="margin-left:8px">No file chosen</span>
       <div><img id="shotPrev" alt="Payment screenshot preview" style="display:none;max-width:140px;max-height:140px;border-radius:10px;margin-top:8px"></div>
       <div class="err">Please upload your payment screenshot.</div></div>
+    <div class="box" style="margin:6px 0 10px"><h3>📋 Terms &amp; Conditions</h3>
+      <ul class="terms">
+        <li><b>Last date</b> to register &amp; submit logo: <b>30 Dec 2026</b></li>
+        <li><b>Logo / creative:</b> size &amp; format will be communicated by the team once you register – there are 2 options to choose from.</li>
+        <li><b>Co-Sponsor:</b> first come, first served.</li>
+        <li><b>Exclusivity:</b> one company per category in Co-Sponsor &amp; Title Sponsor.</li>
+        <li><b>Stalls (Co-Sponsor &amp; Title):</b> stall option on or before 31st December; bring your own stall. Power &amp; housekeeping facilities will be provided. Stall size will be communicated by the team post registration.</li>
+        <li><b>GST:</b> optional (preferably not required).</li>
+        <li class="red"><b>No refund</b> once registered.</li>
+      </ul>
+    </div>
     <label class="chk" id="f-consent"><input type="checkbox" id="consent"><span>I agree to be contacted by the OnCloud33 Volunteers Committee and accept the terms above, including the <b>no-refund</b> policy. <span class="rq">*</span><span class="err" id="e-consent">Please tick to continue.</span></span></label>
     <p class="fine"><span class="rq">*</span> Fields marked * are mandatory. Pay the amount shown above, then upload the completed-transaction screenshot. Our organising team will contact the POC to confirm details.</p>
     <button class="btn" id="go" type="submit">Submit Sponsorship Interest 🤝</button>
@@ -388,7 +412,12 @@ const adOpts=[...document.querySelectorAll('input[name=ad]')];
 adOpts.forEach(o=>o.onchange=()=>{adOpts.forEach(x=>x.closest('.opt').classList.toggle('sel',x.checked));$('e-ad').classList.remove('show')});
 
 const AD=["Option 1 – Anchor announcements + LED display","Option 2 – Promotional video"];
-function markObs(){
+function showPanel(){const c=(opts.find(o=>o.checked)||{}).value;
+  document.querySelectorAll('.tile').forEach(x=>x.classList.toggle('sel',x.dataset.pick===c));
+  document.querySelectorAll('#pdetails .p').forEach(p=>p.classList.toggle('show',p.querySelector('.pickbtn').dataset.pick===c));
+  $('pkhint').style.display=c?'none':'';}
+document.querySelectorAll('.tile').forEach(tl=>tl.onclick=()=>{opts.forEach(o=>o.checked=(o.value===tl.dataset.pick));sync();payUpdate();markObs();$('pdetails').scrollIntoView({behavior:'smooth',block:'nearest'})});
+function markObs(){showPanel();
   const c=(opts.find(o=>o.checked)||{}).value,a=(adOpts.find(o=>o.checked)||{}).value;
   document.querySelectorAll('.p').forEach(card=>{
     const pk=card.querySelector('.pickbtn').dataset.pick;
@@ -420,9 +449,17 @@ function popBurst(){for(let i=0;i<60;i++){const e=document.createElement('i');e.
   e.style.width='8px';e.style.height='14px';e.style.background=['#ffc94d','#ff4fa3','#3de1ff','#fff'][i%4];
   e.style.animationDuration=(2+Math.random()*3)+'s';e.style.animationDelay=(-Math.random()*2)+'s';$('party').appendChild(e);setTimeout(()=>e.remove(),6000)}}
 const pOpts=[...document.querySelectorAll('input[name=ptype]')];
-pOpts.forEach(o=>o.onchange=()=>{pOpts.forEach(x=>x.closest('.opt').classList.toggle('sel',x.checked));$('f-ptype').classList.remove('bad');
-  const adv=o.value==='Advance payment'&&o.checked;if(o.checked){$('f-adv').style.display=adv?'':'none';if(!adv){$('advAmt').value='';$('f-adv').classList.remove('bad')}}});
-$('advAmt').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'');
+const bigPkg=()=>/^(Co-Sponsor|Title)/.test((opts.find(o=>o.checked)||{}).value||'');
+function modeUpdate(){
+  const big=bigPkg();$('f-ptype').style.display=big?'':'none';
+  if(!big){pOpts.forEach(o=>o.checked=false);pOpts.forEach(x=>x.closest('.opt').classList.remove('sel'));$('f-ptype').classList.remove('bad')}
+  const adv=big&&(pOpts.find(o=>o.checked)||{}).value==='Advance payment';
+  $('f-adv').style.display=adv?'':'none';if(!adv){$('advAmt').value='';$('f-adv').classList.remove('bad')}
+}
+pOpts.forEach(o=>o.onchange=()=>{pOpts.forEach(x=>x.closest('.opt').classList.toggle('sel',x.checked));$('f-ptype').classList.remove('bad');modeUpdate()});
+$('advAmt').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'');$('f-adv').classList.remove('bad')};
+opts.forEach(o=>o.addEventListener('change',modeUpdate));
+document.querySelectorAll('.tile,.ob,.pickbtn').forEach(x=>x.addEventListener('click',()=>setTimeout(modeUpdate,0)));
 
 /* send as JSON (screenshot -> compressed base64) so Google Apps Script can store it */
 function shrink(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);
@@ -441,8 +478,10 @@ $('form').addEventListener('submit',async ev=>{
   const v={company:$('company').value.trim(),poc:$('poc').value.trim(),mobile:$('mobile').value.trim(),type:$('ctype').value,other:$('cother').value.trim(),cat:(opts.find(o=>o.checked)||{}).value||''};
   let ok=true;
   ok=!bad('f-co',v.company.length<2)&&ok; ok=!bad('f-poc',v.poc.length<2)&&ok; ok=!bad('f-type',!v.type)&&ok; ok=!bad('f-other',v.type==='Others'&&v.other.length<2)&&ok; ok=!bad('f-mob',!/^[6-9]\d{9}$/.test(v.mobile))&&ok;
-  v.ptype=(pOpts.find(o=>o.checked)||{}).value||'';v.adv=$('advAmt').value.trim();
-  ok=!bad('f-ptype',!v.ptype)&&ok;ok=!bad('f-adv',v.ptype==='Advance payment'&&!(+v.adv>0))&&ok;
+  const big=bigPkg();v.ptype=big?((pOpts.find(o=>o.checked)||{}).value||''):'Full payment';v.adv=$('advAmt').value.trim();
+  ok=!bad('f-ptype',big&&!v.ptype)&&ok;
+  const price=({'Co':25000,'Ti':100000})[(v.cat||'').slice(0,2)]||0;
+  ok=!bad('f-adv',big&&v.ptype==='Advance payment'&&!(+v.adv>0&&+v.adv<price))&&ok;
   ok=!bad('f-shot',!$('shot').files[0])&&ok;
   if(!$('consent').checked){$('e-consent').classList.add('show');ok=false}
   v.ad=(adOpts.find(o=>o.checked)||{}).value||'';
@@ -450,7 +489,7 @@ $('form').addEventListener('submit',async ev=>{
   if(!v.cat){$('e-cat').classList.add('show');ok=false}
   if(!ok){const f=document.querySelector('.bad,.err.show');f&&f.scrollIntoView({behavior:'smooth',block:'center'});return}
   const fd=new FormData();
-  fd.append('company',v.company);fd.append('poc_name',v.poc);fd.append('mobile',v.mobile);fd.append('company_type',v.type);fd.append('company_type_other',v.other);fd.append('category',v.cat);fd.append('ad_option',v.ad);fd.append('email',$('email').value.trim());fd.append('website',$('web').value.trim());fd.append('gst',$('gst').value.trim());fd.append('note',$('note').value.trim());fd.append('consent','Yes');fd.append('payment_type',v.ptype);fd.append('advance_amount',v.adv);if($('shot').files[0])fd.append('payment_screenshot',$('shot').files[0]);
+  fd.append('company',v.company);fd.append('poc_name',v.poc);fd.append('mobile',v.mobile);fd.append('company_type',v.type);fd.append('company_type_other',v.other);fd.append('category',v.cat);fd.append('advance_amount',v.ptype==='Advance payment'?v.adv:'');fd.append('ad_option',v.ad);fd.append('email',$('email').value.trim());fd.append('website',$('web').value.trim());fd.append('gst',$('gst').value.trim());fd.append('note',$('note').value.trim());fd.append('consent','Yes');fd.append('payment_type',v.ptype);if($('shot').files[0])fd.append('payment_screenshot',$('shot').files[0]);
   fd.append('submitted_at',new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}));
   const b=$('go');b.disabled=true;b.textContent='Submitting…';$('e-net').classList.remove('show');
   try{
